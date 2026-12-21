@@ -22,3 +22,6 @@ keystore/
 hs_err_pid*.log
 .DS_Store
 dist/
+
+# JVM crash logs
+replay_pid*.log
