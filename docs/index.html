@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b2239">
+  <title>Practical Travel Guide</title>
+  <meta name="description" content="Practical Travel Guide — offline field guides and travel tools for Korea, Japan, Thailand and Europe Rail. GitHub Pages web test edition.">
+  <link rel="icon" type="image/png" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/web-preview.css">
+</head>
+<body>
+  <div id="shell">
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✈</span>
+        <div class="brand-text">
+          <h1 id="appTitle">Practical Travel Guide</h1>
+          <p id="appSubtitle">Offline travel guides</p>
+        </div>
+      </div>
+      <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">한</button>
+    </header>
+
+    <main id="main" aria-live="polite"></main>
+
+    <nav id="bottomnav" aria-label="Main navigation"></nav>
+  </div>
+
+  <section id="articleView" class="article-view hidden" aria-hidden="true">
+    <header class="article-bar">
+      <button id="articleBack" class="icon-btn" type="button" aria-label="Back"></button>
+      <div class="article-bar-title" id="articleBarTitle"></div>
+      <button id="articleShare" class="icon-btn" type="button" aria-label="Share"></button>
+    </header>
+    <div id="articleScroll" class="article-scroll">
+      <article id="articleBody" class="article"></article>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/web-preview.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

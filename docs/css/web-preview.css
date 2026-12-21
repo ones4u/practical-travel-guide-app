@@ -1,0 +1,213 @@
+/* Practical Travel Guide — GitHub Pages web test edition
+ *
+ * Adds the bottom AdMob test-banner preview, the test interstitial modal and
+ * the small layout fixes that keep the app UI identical in a browser viewport.
+ * Only docs/ uses this file; the Android app bundle (app/src/main/assets/www)
+ * is unchanged.
+ */
+
+:root { --ptg-banner-h: 58px; }
+
+/* The banner sits below the app's bottom nav, exactly where the native
+ * bannerContainer sits below the WebView. Reserve that height for overlays. */
+.ptg-web .article-view { bottom: var(--ptg-banner-h); }
+.ptg-web .toast { bottom: calc(var(--nav-h) + var(--ptg-banner-h) + 18px); }
+
+/* ---------- Bottom AdMob test banner preview ---------- */
+.ptg-ad-banner {
+  flex: 0 0 auto;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.ptg-ad-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 780px;
+  min-height: var(--ptg-banner-h);
+  margin: 0 auto;
+  padding: 6px 12px;
+}
+.ptg-ad-tag {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f9ab00;
+  color: #202124;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.ptg-ad-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.ptg-ad-copy strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ptg-ad-copy span {
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ptg-ad-cta {
+  flex: 0 0 auto;
+  border: 1px solid var(--brand-2);
+  background: color-mix(in srgb, var(--brand-2) 10%, transparent);
+  color: var(--brand-2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) {
+  .ptg-ad-cta { color: #7fc4ff; border-color: #7fc4ff; background: rgba(127, 196, 255, .1); }
+}
+
+/* ---------- Test interstitial modal (every 4th guide opened) ---------- */
+.ptg-interstitial {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 11, 18, .9);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.ptg-interstitial-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.ptg-interstitial-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ptg-interstitial-top .ptg-ad-meta {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ptg-interstitial-close {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.ptg-interstitial-creative {
+  padding: 22px 18px 18px;
+  background: linear-gradient(135deg, #0b2239 0%, #16456d 100%);
+  color: #fff;
+}
+.ptg-interstitial-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .72);
+}
+.ptg-interstitial-creative h2 {
+  margin: 8px 0 6px;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.ptg-interstitial-creative p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .84);
+}
+.ptg-interstitial-body { padding: 16px 18px 18px; }
+.ptg-interstitial-body p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ptg-interstitial-body code {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  word-break: break-all;
+}
+.ptg-interstitial-actions { display: flex; gap: 8px; margin-top: 14px; }
+.ptg-btn-primary {
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Web-preview info sheet (ads / GDPR notice) ---------- */
+.ptg-info-backdrop {
+  z-index: 95;
+  align-items: center;
+  padding: 18px;
+}
+.ptg-info-modal {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 22px;
+  padding: 18px 18px 16px;
+  max-height: 82vh;
+}
+.ptg-info-modal h3 { margin: 0 0 8px; font-size: 18px; }
+.ptg-info-modal p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ptg-info-modal code {
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  word-break: break-all;
+}
+.ptg-info-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ptg-info-actions .btn { flex: 1 1 auto; }
