@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/app_background">
+
+    <View
+        android:id="@+id/statusBarBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/brand_navy" />
+
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <FrameLayout
+        android:id="@+id/bannerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ad_banner_background" />
+
+    <View
+        android:id="@+id/navigationBarBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/ad_banner_background" />
+</LinearLayout>

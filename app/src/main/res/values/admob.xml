@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AdMob settings — the ONE place to swap IDs before publishing to Google Play.
+
+  These are Google's official TEST IDs. They always serve test ads, so the app
+  is safe to build and test now, but Google Play will not pay for them and the
+  AdMob policy requires production IDs for a live listing.
+
+  Replace all three values with the IDs from your own AdMob account
+  (AdMob console → Apps → Practical Travel Guide → Ad units):
+    1. admob_app_id           ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+    2. admob_banner_id        ca-app-pub-XXXXXXXXXXXXXXXX/BBBBBBBBBB   (Banner)
+    3. admob_interstitial_id  ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII   (Interstitial)
+-->
+<resources>
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_banner_id" translatable="false">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="admob_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+</resources>

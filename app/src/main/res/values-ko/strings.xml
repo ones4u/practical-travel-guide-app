@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Practical Travel Guide</string>
+    <string name="link_unavailable">이 링크를 열 수 있는 앱이 없습니다</string>
+    <string name="share_chooser">가이드 공유</string>
+    <string name="copied">복사됨</string>
+</resources>

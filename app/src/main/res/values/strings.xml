@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Practical Travel Guide</string>
+    <string name="link_unavailable">No app can open this link</string>
+    <string name="share_chooser">Share guide</string>
+    <string name="copied">Copied</string>
+</resources>
